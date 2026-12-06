@@ -1,0 +1,14 @@
+=== laksnet_predict_cpu_pm ===
+warm-up latency 24.039 ms -> 1 pass(es) of 1000 images per repetition
+  rep 0: 24.14 s, 24.138 ms/inf
+  rep 1: 24.17 s, 24.169 ms/inf
+  rep 2: 24.20 s, 24.194 ms/inf
+  rep 3: 24.12 s, 24.122 ms/inf
+  rep 4: 24.11 s, 24.109 ms/inf
+
+Error: MSE 0.1187
+Latency  23.690 ms (p50)
+Combined power 3.817 W, idle 0.104 W
+Gross 25.585 mWh/1000, Net 25.053 mWh/1000 (CPU+GPU+ANE)
+powermetrics: 1850 samples, median interval 106.5 ms
+Saved: bench_mac_pm/laksnet_predict_cpu_pm_summary.json

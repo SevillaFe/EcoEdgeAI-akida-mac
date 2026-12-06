@@ -1,0 +1,22 @@
+[codecarbon WARNING @ 19:41:18] Multiple instances of codecarbon are allowed to run at the same time.
+=== laksnet_direct_cpu ===
+{
+ "python": "3.10.18",
+ "platform": "macOS-26.7.3-arm64-arm-64bit",
+ "machine": "Apple M1 Pro",
+ "hw_model": "MacBookPro18,3",
+ "mem_bytes": "17179869184",
+ "power_source": "Now drawing from 'AC Power'",
+ "tensorflow": "2.15.1",
+ "visible_devices": [
+  "/physical_device:CPU:0"
+ ],
+ "running_as_root": true,
+ "mode": "direct",
+ "device": "cpu"
+}
+CodeCarbon hardware: ['RAM', 'AppleSiliconChip', 'AppleSiliconChip']  (AppleSiliconChip = powermetrics)
+  [warn] CodeCarbon returned no data for segment rep_0; it will be repeated
+  [warn] CodeCarbon returned no data for segment rep_0; it will be repeated
+  [warn] CodeCarbon returned no data for segment rep_0; it will be repeated
+CodeCarbon failed 3 times on segment rep_0

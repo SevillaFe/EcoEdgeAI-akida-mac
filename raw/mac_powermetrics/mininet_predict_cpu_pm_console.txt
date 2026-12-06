@@ -1,0 +1,14 @@
+=== mininet_predict_cpu_pm ===
+warm-up latency 23.596 ms -> 1 pass(es) of 1000 images per repetition
+  rep 0: 23.63 s, 23.629 ms/inf
+  rep 1: 23.70 s, 23.694 ms/inf
+  rep 2: 23.69 s, 23.684 ms/inf
+  rep 3: 23.70 s, 23.698 ms/inf
+  rep 4: 23.86 s, 23.856 ms/inf
+
+Error: MSE 0.1193
+Latency  23.281 ms (p50)
+Combined power 3.785 W, idle 0.109 W
+Gross 24.883 mWh/1000, Net 24.262 mWh/1000 (CPU+GPU+ANE)
+powermetrics: 1818 samples, median interval 106.6 ms
+Saved: bench_mac_pm/mininet_predict_cpu_pm_summary.json

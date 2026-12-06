@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "EcoEdgeAI: Neuromorphic Edge Inference for Steering Regression"
+authors:
+  - family-names: "Sevilla Martínez"
+    given-names: "Fernando"
+    orcid: "https://orcid.org/0000-0001-5567-3665"
+  - family-names: "Casas-Roma"
+    given-names: "Jordi"
+    orcid: "https://orcid.org/0000-0002-0617-3303"
+  - family-names: "Subirats"
+    given-names: "Laia"
+    orcid: "https://orcid.org/0000-0001-8646-5463"
+  - family-names: "Parada"
+    given-names: "Raúl"
+    orcid: "https://orcid.org/0000-0002-1899-5881"
+version: "2.0"
+license: MIT
+repository-code: "https://github.com/SevillaFe/EcoEdgeAI-akida-mac"
+preferred-citation:
+  type: article
+  title: "Neuromorphic Edge Inference for Steering Regression: A Controlled Eco-Efficiency Evaluation on Low-Cost Hardware"
+  authors:
+    - family-names: "Sevilla Martínez"
+      given-names: "Fernando"
+    - family-names: "Casas-Roma"
+      given-names: "Jordi"
+    - family-names: "Subirats"
+      given-names: "Laia"
+    - family-names: "Parada"
+      given-names: "Raúl"
+  journal: "IEEE Transactions on Intelligent Vehicles"
+  status: submitted
+  year: 2026

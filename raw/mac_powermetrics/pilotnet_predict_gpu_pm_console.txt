@@ -1,0 +1,14 @@
+=== pilotnet_predict_gpu_pm ===
+warm-up latency 28.919 ms -> 1 pass(es) of 1000 images per repetition
+  rep 0: 29.16 s, 29.159 ms/inf
+  rep 1: 29.10 s, 29.101 ms/inf
+  rep 2: 29.27 s, 29.266 ms/inf
+  rep 3: 29.20 s, 29.197 ms/inf
+  rep 4: 29.13 s, 29.131 ms/inf
+
+Error: MSE 0.1138
+Latency  28.674 ms (p50)
+Combined power 3.604 W, idle 0.102 W
+Gross 29.229 mWh/1000, Net 28.551 mWh/1000 (CPU+GPU+ANE)
+powermetrics: 2089 samples, median interval 105.8 ms
+Saved: bench_mac_pm/pilotnet_predict_gpu_pm_summary.json
