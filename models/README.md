@@ -1,7 +1,5 @@
 # Models
 
-Place the models here with this layout (the run scripts expect these names):
-
 ```
 models/<name>/<name>_float32.h5                 float32 Keras model (training output)
 models/<name>/<name>_q4_cnn2snn.h5              4-bit quantized Keras model (quantize_ptq.py)
