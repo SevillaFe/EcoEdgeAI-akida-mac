@@ -8,7 +8,7 @@ This version accompanies the resubmitted paper. Results of v1 should not be used
 - **Akida input scaling.** v1 converted the models without `input_scaling`, so the deployed models received inputs 255× larger than in training. `02_conversion/convert_fixed.py` converts with `input_scaling=(255, 0)` and checks that the hardware outputs equal the Akida software simulator.
 - **QAT pipeline.** In v1 the QAT step modified the quantized model in place, so the "PTQ" and "QAT" binaries were generated from the same weights (identical MD5). QAT has been removed from the study.
 - **Mac baseline.** v1 timed one `model.predict()` call per image (framework overhead of ~25 ms per call). The benchmarks now use a compiled direct call; `predict()` is kept only to quantify its effect.
-- **Energy measurement on the Mac.** CodeCarbon is replaced by Apple's `powermetrics` (single process, 100 ms sampling, energy integrated within each window). CodeCarbon is kept as a comparison.
+- **Energy measurement on the Mac.** CodeCarbon is replaced by Apple's `powermetrics` (single process, 100 ms sampling, energy integrated within each window). CodeCarbon is kept as a comparison, run with its default 15 s interval and repetitions of at least 60 s.
 - **Energy protocol.** Five repetitions per configuration, adjacent idle gaps, gross and net energy, time alignment of the power traces (see `docs/measurement_protocol.md`).
 - **Statistics.** v1 `statistical_analysis_paper_v2.py` generated samples from summary statistics (`np.random.normal`) and ran tests on them. It has been removed. `compute_results.py` uses only measured data.
 

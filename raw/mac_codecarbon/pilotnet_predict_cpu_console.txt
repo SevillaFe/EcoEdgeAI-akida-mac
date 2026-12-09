@@ -1,0 +1,31 @@
+[codecarbon WARNING @ 09:01:16] Multiple instances of codecarbon are allowed to run at the same time.
+=== pilotnet_predict_cpu ===
+{
+ "python": "3.10.18",
+ "platform": "macOS-26.7.3-arm64-arm-64bit",
+ "machine": "Apple M1 Pro",
+ "hw_model": "MacBookPro18,3",
+ "mem_bytes": "17179869184",
+ "power_source": "Now drawing from 'AC Power'",
+ "tensorflow": "2.15.1",
+ "visible_devices": [
+  "/physical_device:CPU:0"
+ ],
+ "running_as_root": true,
+ "mode": "predict",
+ "device": "cpu"
+}
+CodeCarbon hardware: ['RAM', 'AppleSiliconChip', 'AppleSiliconChip']  (AppleSiliconChip = powermetrics)
+  rep 0: 75.10 s, 25.032 ms/inf, CPU+GPU 244.47 J
+  rep 1: 74.93 s, 24.975 ms/inf, CPU+GPU 217.21 J
+  rep 2: 75.72 s, 25.237 ms/inf, CPU+GPU 260.19 J
+  rep 3: 76.05 s, 25.349 ms/inf, CPU+GPU 276.99 J
+  rep 4: 76.62 s, 25.539 ms/inf, CPU+GPU nan J
+
+Error: MSE 0.1138  R2 0.394
+Latency       25.227 ± 0.231 ms
+CPU+GPU power nan W (idle 0.369 W)
+Gross CPU+GPU nan mWh / 1000 inf
+Net   CPU+GPU nan mWh / 1000 inf
+Gross total   nan mWh / 1000 inf (incl. RAM estimate)
+Saved: <REPO>/raw/mac_codecarbon/pilotnet_predict_cpu_summary.json

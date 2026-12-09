@@ -40,7 +40,8 @@ All numbers are produced by `04_analysis/compute_results.py` from the files in `
                         check_manuscript_numbers.py    checks that the manuscript reports the computed values
 raw/rpi5_tc66/          per-run summary JSON (per-repetition values, per-sample predictions) + raw TC66 trace CSV
 raw/mac_powermetrics/   per-run summary JSON + raw powermetrics samples CSV
-raw/mac_codecarbon/     per-run summary JSON + CodeCarbon CSV (one row per segment)
+raw/mac_codecarbon/     per-run summary JSON + CodeCarbon CSV (one row per segment), 15 s interval, >=60 s repetitions
+raw/mac_codecarbon_short/  first CodeCarbon campaign (1 s interval, 2-32 s repetitions), kept for traceability
 raw/conversion/         diagnosis and conversion-check JSON (predictions of every stage, MD5 of deployed .fbz)
 raw/mac_initial_campaign/  initial predict()+CodeCarbon runs used in the reconciliation table
 results/                generated CSV tables and figures/ (PDF)

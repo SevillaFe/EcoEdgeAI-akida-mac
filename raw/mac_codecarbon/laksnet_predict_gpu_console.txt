@@ -1,0 +1,32 @@
+[codecarbon WARNING @ 10:32:53] Multiple instances of codecarbon are allowed to run at the same time.
+=== laksnet_predict_gpu ===
+{
+ "python": "3.10.18",
+ "platform": "macOS-26.7.3-arm64-arm-64bit",
+ "machine": "Apple M1 Pro",
+ "hw_model": "MacBookPro18,3",
+ "mem_bytes": "17179869184",
+ "power_source": "Now drawing from 'AC Power'",
+ "tensorflow": "2.15.1",
+ "visible_devices": [
+  "/physical_device:CPU:0",
+  "/physical_device:GPU:0"
+ ],
+ "running_as_root": true,
+ "mode": "predict",
+ "device": "gpu"
+}
+CodeCarbon hardware: ['RAM', 'AppleSiliconChip', 'AppleSiliconChip']  (AppleSiliconChip = powermetrics)
+  rep 0: 86.77 s, 28.921 ms/inf, CPU+GPU 255.54 J
+  rep 1: 86.77 s, 28.923 ms/inf, CPU+GPU 260.95 J
+  rep 2: 87.01 s, 29.002 ms/inf, CPU+GPU 250.94 J
+  rep 3: 86.15 s, 28.716 ms/inf, CPU+GPU 252.88 J
+  rep 4: 86.35 s, 28.782 ms/inf, CPU+GPU 284.39 J
+
+Error: MSE 0.1187  R2 0.368
+Latency       28.869 ± 0.116 ms
+CPU+GPU power 3.013 W (idle 0.309 W)
+Gross CPU+GPU 24.161 mWh / 1000 inf
+Net   CPU+GPU 21.682 mWh / 1000 inf
+Gross total   43.638 mWh / 1000 inf (incl. RAM estimate)
+Saved: <REPO>/raw/mac_codecarbon/laksnet_predict_gpu_summary.json

@@ -1,0 +1,31 @@
+[codecarbon WARNING @ 09:29:42] Multiple instances of codecarbon are allowed to run at the same time.
+=== laksnet_direct_cpu ===
+{
+ "python": "3.10.18",
+ "platform": "macOS-26.7.3-arm64-arm-64bit",
+ "machine": "Apple M1 Pro",
+ "hw_model": "MacBookPro18,3",
+ "mem_bytes": "17179869184",
+ "power_source": "Now drawing from 'AC Power'",
+ "tensorflow": "2.15.1",
+ "visible_devices": [
+  "/physical_device:CPU:0"
+ ],
+ "running_as_root": true,
+ "mode": "direct",
+ "device": "cpu"
+}
+CodeCarbon hardware: ['RAM', 'AppleSiliconChip', 'AppleSiliconChip']  (AppleSiliconChip = powermetrics)
+  rep 0: 60.15 s, 0.859 ms/inf, CPU+GPU 321.74 J
+  rep 1: 60.89 s, 0.882 ms/inf, CPU+GPU 339.24 J
+  rep 2: 60.67 s, 0.879 ms/inf, CPU+GPU 333.12 J
+  rep 3: 60.10 s, 0.871 ms/inf, CPU+GPU 300.09 J
+  rep 4: 60.33 s, 0.874 ms/inf, CPU+GPU 369.73 J
+
+Error: MSE 0.1187  R2 0.368
+Latency       0.873 ± 0.009 ms
+CPU+GPU power 5.507 W (idle 0.255 W)
+Gross CPU+GPU 1.336 mWh / 1000 inf
+Net   CPU+GPU 1.274 mWh / 1000 inf
+Gross total   2.086 mWh / 1000 inf (incl. RAM estimate)
+Saved: <REPO>/raw/mac_codecarbon/laksnet_direct_cpu_summary.json

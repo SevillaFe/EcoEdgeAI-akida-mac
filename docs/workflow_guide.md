@@ -30,7 +30,8 @@ bash 03_benchmark/rpi5/run_rpi5.sh
 ## 4. Mac benchmarks
 ```bash
 bash 03_benchmark/mac/run_mac.sh               # powermetrics
-bash 03_benchmark/mac/run_mac.sh codecarbon    # optional comparison
+bash 03_benchmark/mac/run_mac.sh codecarbon    # CodeCarbon comparison, 12 configurations, ~2 h
+bash 03_benchmark/mac/run_mac.sh codecarbon laksnet_direct_cpu   # a single configuration, ~9 min
 ```
 Transfer the `raw/` folders of both machines into one copy of the repository.
 

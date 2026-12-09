@@ -22,7 +22,9 @@ First 1,000 center-camera frames of the chronological held-out block (last 20 % 
 - Modes: direct call (as above) and per-sample `model.predict()`; devices: CPU (GPU hidden) and GPU (Metal).
 
 ## CodeCarbon (comparison only)
-One `EmissionsTracker` per segment, `measure_power_secs=1`, run as root. Per-repetition values are taken exactly as CodeCarbon reports them (its own segment durations).
+One `EmissionsTracker` per segment, run as root so that CodeCarbon reads Apple's `powermetrics`. CodeCarbon is designed for session-level accounting: on Apple Silicon each measurement launches `powermetrics` for about 1 s per chip part and extrapolates that power over the measurement interval. The protocol therefore uses CodeCarbon's default interval (`measure_power_secs=15`), repetitions of at least 60 s (passes over the 1,000 images are repeated until 60 s have elapsed; energy is normalized by the actual number of inferences) and 30 s idle gaps. Per-repetition values are taken exactly as CodeCarbon reports them (its own segment durations).
+
+A first campaign with `measure_power_secs=1` and 2 to 32 s repetitions (`raw/mac_codecarbon_short/`) was shorter than one CodeCarbon measurement cycle in several configurations and is kept only for traceability.
 
 ## Time alignment
 Both meters lag the benchmark timestamps (TC66 +0.45 to +0.65 s; powermetrics timeline −0.50 to −0.55 s). The shift is estimated per run by fitting a two-level (idle/active) step model and the integration windows are shifted accordingly. Effect: < 3 % on gross energy, up to 8 % on net energy. Raw (unshifted) values are kept in the result tables (`*_raw` columns).

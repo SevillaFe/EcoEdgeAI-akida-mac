@@ -1,0 +1,32 @@
+[codecarbon WARNING @ 08:50:04] Multiple instances of codecarbon are allowed to run at the same time.
+=== pilotnet_direct_gpu ===
+{
+ "python": "3.10.18",
+ "platform": "macOS-26.7.3-arm64-arm-64bit",
+ "machine": "Apple M1 Pro",
+ "hw_model": "MacBookPro18,3",
+ "mem_bytes": "17179869184",
+ "power_source": "Now drawing from 'AC Power'",
+ "tensorflow": "2.15.1",
+ "visible_devices": [
+  "/physical_device:CPU:0",
+  "/physical_device:GPU:0"
+ ],
+ "running_as_root": true,
+ "mode": "direct",
+ "device": "gpu"
+}
+CodeCarbon hardware: ['RAM', 'AppleSiliconChip', 'AppleSiliconChip']  (AppleSiliconChip = powermetrics)
+  rep 0: 61.14 s, 3.596 ms/inf, CPU+GPU 209.54 J
+  rep 1: 63.54 s, 3.529 ms/inf, CPU+GPU 181.22 J
+  rep 2: 61.65 s, 3.424 ms/inf, CPU+GPU 178.95 J
+  rep 3: 60.89 s, 3.382 ms/inf, CPU+GPU 186.15 J
+  rep 4: 62.18 s, 3.657 ms/inf, CPU+GPU 190.39 J
+
+Error: MSE 0.1138  R2 0.394
+Latency       3.518 ± 0.115 ms
+CPU+GPU power 3.060 W (idle 0.256 W)
+Gross CPU+GPU 2.993 mWh / 1000 inf
+Net   CPU+GPU 2.743 mWh / 1000 inf
+Gross total   5.872 mWh / 1000 inf (incl. RAM estimate)
+Saved: <REPO>/raw/mac_codecarbon/pilotnet_direct_gpu_summary.json

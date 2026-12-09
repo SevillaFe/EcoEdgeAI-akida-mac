@@ -35,6 +35,6 @@ for _,r in EER.iterrows():
     chk(r.eer_gross,"{:.2f}",f"eer gross {r.model} {r.backend}"); chk(r.eer_net,"{:.2f}",f"eer net {r.model} {r.backend}")
 C=pd.read_csv(f"{R}/codecarbon_vs_powermetrics.csv")
 for _,r in C.iterrows():
-    for c,f in [("cc_idle_cpu_gpu_w","{:.2f}"),("pm_idle_w","{:.2f}"),("cc_net_cg","{:.2f}"),("pm_gross","{:.2f}")]: chk(r[c],f,f"cc {r.model} {r['mode']} {r.device} {c}")
+    for c,f in [("cc_idle_cpu_gpu_w","{:.2f}"),("pm_idle_w","{:.2f}"),("cc_net_cg","{:.2f}"),("pm_net","{:.2f}"),("net_diff_pct","{:.1f}")]: chk(r[c],f,f"cc {r.model} {r['mode']} {r.device} {c}")
 print("missing:",len(miss))
 for m in miss: print("  ",m)

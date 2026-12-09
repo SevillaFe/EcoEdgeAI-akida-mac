@@ -82,7 +82,11 @@ def step_offset(t_mid, P, windows, grid=np.arange(-1.0, 1.0001, 0.05)):
 
 
 def med_rng(v):
+    """Median, min and max over repetitions; repetitions without data (NaN) are ignored."""
     v = np.asarray(v, float)
+    v = v[np.isfinite(v)]
+    if len(v) == 0:
+        return float("nan"), float("nan"), float("nan")
     return float(np.median(v)), float(v.min()), float(v.max())
 
 
@@ -165,14 +169,18 @@ def mac_pm_run(summary_path):
 
 # ---------------------------------------------------------------- CodeCarbon (Mac)
 def mac_cc_run(csv_path, n_inf):
-    """Per-repetition values exactly as CodeCarbon reports them (its own segment durations)."""
+    """Per-repetition values exactly as CodeCarbon reports them (its own segment durations).
+    n_inf: inferences per repetition (scalar or one value per repetition)."""
     tag = os.path.basename(csv_path).replace("_codecarbon.csv", "")
     c = pd.read_csv(csv_path)
     c["seg"] = c.project_name.str.replace(tag + "_", "", regex=False)
+    # keep the last row per segment (a segment repeated after a CodeCarbon retry appears twice)
+    c = c.groupby("seg", sort=False).tail(1)
     reps = c[c.seg.str.startswith("rep")]
     gaps = c[c.seg.str.startswith("gap")]
     if len(reps) == 0:
         return None
+    n_inf = np.broadcast_to(np.asarray(n_inf, float), (len(reps),))
     j = lambda s: s * 3.6e6
     cg_rep = j(reps.cpu_energy + reps.gpu_energy)
     idle_cg = float(np.median(j(gaps.cpu_energy + gaps.gpu_energy) / gaps.duration))
@@ -180,6 +188,7 @@ def mac_cc_run(csv_path, n_inf):
     return pd.DataFrame({
         "gross_cg_mwh_1k": cg_rep.values / 3.6 / n_inf * 1000,
         "net_cg_mwh_1k": (cg_rep.values - idle_cg * reps.duration.values) / 3.6 / n_inf * 1000,
+        "net_total_mwh_1k": (j(reps.energy_consumed).values - idle_tot * reps.duration.values) / 3.6 / n_inf * 1000,
         "gross_total_mwh_1k": j(reps.energy_consumed).values / 3.6 / n_inf * 1000,
         "cpu_w": reps.cpu_power.values, "gpu_w": reps.gpu_power.values, "ram_w": reps.ram_power.values,
         "idle_cg_w": idle_cg, "idle_total_w": idle_tot, "cc_duration_s": reps.duration.values,
@@ -317,14 +326,18 @@ def main():
             cc_rows.append({"model": m, "mode": mode, "device": dev, "status": "failed (no data returned by CodeCarbon)"})
             continue
         sd = json.load(open(sj))
-        n_inf = sd["repetitions"][0]["n_inferences"]
+        n_inf = [r["n_inferences"] for r in sd["repetitions"]]
         df = mac_cc_run(f, n_inf)
-        row = {"model": m, "mode": mode, "device": dev, "status": "ok", "n_inf_per_rep": n_inf,
+        row = {"model": m, "mode": mode, "device": dev, "status": "ok", "n_inf_per_rep": int(np.median(n_inf)),
+               "measure_power_secs": sd["settings"].get("measure_power_secs", 1.0),
+               "min_rep_s": sd["settings"].get("min_rep_s", 0.0),
                "lat_ms_mean": float(np.median([r["lat_ms_mean"] for r in sd["repetitions"]])),
                "cc_hardware": ",".join(sd["codecarbon"]["cc_hardware"])}
-        for c in ["gross_cg_mwh_1k", "net_cg_mwh_1k", "gross_total_mwh_1k", "cpu_w", "gpu_w", "ram_w", "cc_duration_s"]:
+        for c in ["gross_cg_mwh_1k", "net_cg_mwh_1k", "gross_total_mwh_1k", "net_total_mwh_1k",
+                  "cpu_w", "gpu_w", "ram_w", "cc_duration_s"]:
             row[c], row[c + "_min"], row[c + "_max"] = med_rng(df[c])
         row["idle_cg_w"], row["idle_total_w"] = df.idle_cg_w.iloc[0], df.idle_total_w.iloc[0]
+        row["n_reps_valid"] = int(np.isfinite(df.gross_cg_mwh_1k).sum())
         cc_rows.append(row)
     C = pd.DataFrame(cc_rows); C.to_csv(out / "codecarbon_runs.csv", index=False)
 
@@ -338,6 +351,8 @@ def main():
                              "cc_idle_cpu_gpu_w": r.idle_cg_w, "pm_idle_w": pm.idle_w,
                              "cc_ram_w": r.ram_w, "cc_gpu_w": r.gpu_w, "pm_gpu_w": pm.gpu_w,
                              "cc_gross_cg": r.gross_cg_mwh_1k, "cc_net_cg": r.net_cg_mwh_1k,
+                             "cc_n_reps_valid": r.n_reps_valid,
+                             "net_diff_pct": 100 * (r.net_cg_mwh_1k / pm.net_mwh_1k - 1),
                              "pm_gross": pm.gross_mwh_1k, "pm_net": pm.net_mwh_1k,
                              "lat_ms_with_cc": r.lat_ms_mean, "lat_ms_with_pm": pm.lat_ms_mean,
                              "latency_slowdown_pct": 100 * (r.lat_ms_mean / pm.lat_ms_mean - 1)})

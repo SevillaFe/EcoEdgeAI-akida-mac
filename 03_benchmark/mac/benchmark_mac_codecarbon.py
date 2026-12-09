@@ -10,9 +10,19 @@ Devices
   --device cpu   : GPU hidden from TensorFlow
 
 Protocol: [idle_pre] -> warmup -> rep 1 -> [gap] -> rep 2 ... -> [gap]
-Every segment (idle and repetition) has its OWN CodeCarbon tracker with
-measure_power_secs=1, so energy and power are measured per segment and the
-idle reference for each repetition comes from the adjacent gaps.
+Every segment (idle and repetition) has its OWN CodeCarbon tracker, so energy
+and power are measured per segment and the idle reference for each repetition
+comes from the adjacent gaps.
+
+CodeCarbon is designed for session-level accounting (minutes to hours). On
+Apple Silicon each measurement launches powermetrics for about 1 s per chip
+part and extrapolates that power over the interval. Segments must therefore
+span several measurement intervals:
+  --measure_power_secs 15   CodeCarbon's default interval
+  --min_rep_s 60            each repetition repeats passes over the evaluation
+                            images until at least 60 s have elapsed
+The first campaign (raw/mac_codecarbon_short/) used a 1 s interval and
+2-32 s repetitions, which is outside that design range.
 
 IMPORTANT: run with sudo so CodeCarbon can read Apple's powermetrics.
 Without it CodeCarbon falls back to a constant TDP-based estimate; the script
@@ -72,13 +82,16 @@ def sh(cmd):
         return ""
 
 
+MEASURE_SECS = 15.0
+
+
 class Segment:
     """One CodeCarbon tracker per segment; returns energy components in joules."""
 
     def __init__(self, name, out_dir, tag):
         from codecarbon import EmissionsTracker
         self.name = name
-        self.tr = EmissionsTracker(project_name=f"{tag}_{name}", measure_power_secs=1,
+        self.tr = EmissionsTracker(project_name=f"{tag}_{name}", measure_power_secs=MEASURE_SECS,
                                    save_to_file=True, output_dir=str(out_dir),
                                    output_file=f"{tag}_codecarbon.csv",
                                    log_level="error", tracking_mode="machine")
@@ -130,7 +143,13 @@ def main():
     ap.add_argument("--warmup", type=int, default=50)
     ap.add_argument("--idle_pre", type=float, default=30.0)
     ap.add_argument("--gap", type=float, default=10.0)
+    ap.add_argument("--measure_power_secs", type=float, default=15.0,
+                    help="CodeCarbon measurement interval (CodeCarbon default: 15 s)")
+    ap.add_argument("--min_rep_s", type=float, default=0.0,
+                    help="minimum duration of each repetition; passes are repeated until reached")
     args = ap.parse_args()
+    global MEASURE_SECS
+    MEASURE_SECS = args.measure_power_secs
 
     import tensorflow as tf
     if args.device == "cpu":
@@ -187,23 +206,24 @@ def main():
         segs.append(s.res)
 
         def body():
-            lat = np.empty(args.passes * n)
+            lat = []
             preds = np.empty(n)
-            k = 0
-            for ps in range(args.passes):
+            t_start = time.perf_counter()
+            ps = 0
+            while ps < args.passes or (time.perf_counter() - t_start) < args.min_rep_s:
                 for i in range(n):
                     a = time.perf_counter()
                     p = infer(X[i])
-                    lat[k] = time.perf_counter() - a
-                    k += 1
+                    lat.append(time.perf_counter() - a)
                     if ps == 0:
                         preds[i] = p
-            return lat, preds, k
+                ps += 1
+            return np.array(lat), preds, len(lat)
         s, (lat, preds, k) = run_segment(f"rep_{r}", body)
         segs.append(s.res)
         if preds_first is None:
             preds_first = preds.copy()
-        reps.append({"rep": r, **s.res, "n_inferences": k,
+        reps.append({"rep": r, **s.res, "n_inferences": k, "n_passes": k // n,
                      "lat_ms_mean": float(lat.mean() * 1e3), "lat_ms_std": float(lat.std() * 1e3),
                      "lat_ms_p50": float(np.percentile(lat, 50) * 1e3),
                      "lat_ms_p95": float(np.percentile(lat, 95) * 1e3),
